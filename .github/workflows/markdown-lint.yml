@@ -7,6 +7,7 @@ jobs:
   lint:
     permissions:
       pull-requests: write
+      contents: read
     name: lint-pr
     runs-on: ubuntu-latest
     steps:
@@ -19,7 +20,7 @@ jobs:
       - name: lint
         uses: DavidAnson/markdownlint-cli2-action@v15
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         with:
           config: '.markdownlint-cli2.yaml'
           fix: true
