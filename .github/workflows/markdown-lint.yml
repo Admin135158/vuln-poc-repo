@@ -25,4 +25,4 @@ jobs:
           config: '.markdownlint-cli2.yaml'
           fix: true
           globs: |
-            2024-participants/interested-technical-writers/*.md
+            2024-participants/interested-technical-writers/*.md  
