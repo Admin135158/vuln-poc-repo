@@ -10,16 +10,18 @@ jobs:
     name: lint-pr
     runs-on: ubuntu-latest
     steps:
-    - name: checkout
-      uses: actions/checkout@v4
-      with:
-        ref: "${{ github.event.pull_request.head.sha }}"
-        repository: ${{github.event.pull_request.head.repo.full_name}}
-        persist-credentials: false
-    - name: lint
-      uses: DavidAnson/markdownlint-cli2-action@v15
-      with:
-        config: '.markdownlint-cli2.yaml'
-        fix: true
-        globs: |
-          2024-participants/interested-technical-writers/*.md
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: "${{ github.event.pull_request.head.sha }}"
+          repository: ${{github.event.pull_request.head.repo.full_name}}
+          persist-credentials: false
+      - name: lint
+        uses: DavidAnson/markdownlint-cli2-action@v15
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          config: '.markdownlint-cli2.yaml'
+          fix: true
+          globs: |
+            2024-participants/interested-technical-writers/*.md
